@@ -79,6 +79,8 @@ API 在 `/api`。回調地址填這個網域即可，不需要額外網域。
 
 - `success_url` 與 `cancel_url` 都填：`https://shop.example.com/pay`
 
+建立 Checkout Session 時會自動帶上訂單郵箱（會員郵箱或遊客下單郵箱），Stripe 支付頁無需使用者再次輸入。
+
 ### 3.4 支付寶
 
 常用必填：

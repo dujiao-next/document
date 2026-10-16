@@ -76,6 +76,15 @@ When the same account fails `max_attempts` times within `window_seconds`, the ac
 
 > Login rate limiting requires Redis. This feature is unavailable when Redis is disabled.
 
+Besides login, the following endpoints have built-in rate limits (fixed values, not read from `config.yml`, also Redis-dependent). Requests over the limit get a "too many requests" error:
+
+| Endpoint | Counted by | Limit |
+|----------|-----------|-------|
+| Register / forgot password / send verification code | IP | 20 per 5 minutes, blocked for 5 minutes |
+| Gift card redemption | User + IP | 10 per minute, blocked for 5 minutes |
+| Payment callbacks / webhooks / upstream callbacks | IP | 120 per minute, blocked for 1 minute |
+| Channel API (Telegram Bot, etc.) | IP + channel key | 600 per minute, blocked for 30 seconds |
+
 ### 2.2 Password Policy
 
 ```yaml
@@ -191,6 +200,8 @@ upload:
 ```
 
 The system validates both MIME type and file extension to prevent non-image file uploads.
+
+SVG can carry scripts, so the official example config does not allow it. To enable it, allow both `image/svg+xml` and `.svg`. Uploaded SVGs are then parsed as XML and rejected if they contain `<script>`, `<foreignObject>`, `on*` event attributes, `javascript:` URLs or similar; opening `/uploads/*.svg` directly forces a download with scripts disabled, while `<img>` references display normally.
 
 ---
 

@@ -268,7 +268,7 @@ If `queue.enabled=true` but Redis is unavailable, asynchronous work such as emai
 | `allowed_extensions` | []string | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp` | Allowed extensions | Keep aligned with MIME types |
 | `max_width` / `max_height` | int | `4096` | Raster image dimension limit | `4096` |
 
-The official `config.yml.example` additionally enables SVG (`image/svg+xml` / `.svg`). Remove SVG from both allowlists if your business does not need it.
+SVG can carry scripts, so the official `config.yml.example` now ships with it commented out. To enable it, add `image/svg+xml` to `allowed_types` and `.svg` to `allowed_extensions`; uploads then get extra safety checks (see [Security Best Practices](/en/guide/security#_6-file-uploads)).
 
 ## 5.8 `web`
 

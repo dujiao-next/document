@@ -4,7 +4,7 @@ outline: deep
 
 # Admin Panel Guide
 
-> Updated: 2026-03-28
+> Updated: 2026-10-16
 
 This guide introduces the core features and workflows of the Dujiao-Next admin panel, helping administrators get started with day-to-day operations quickly.
 
@@ -57,6 +57,8 @@ The system automatically detects and alerts on:
 - Pending payment order backlog
 - Abnormal payment failure rates
 
+Upstream (connected) products are also checked for out-of-stock / low stock, based on the upstream stock of their mapped SKUs. The alert list shows 10 items by default; click "Load more" to expand further.
+
 ### 2.4 Rankings and Trends
 
 - **Trend Charts**: Daily trends for order count, payment amount, profit, etc.
@@ -108,6 +110,11 @@ Products support multiple SKU variants (e.g., different specs, durations):
 ### 3.4 SEO Settings
 
 Each product supports multilingual SEO metadata configuration for search engine optimization.
+
+### 3.5 List Filters and Batch Actions
+
+- Besides search, stock status, category and wholesale price, the product list can be filtered by "Listing status" (Listed / Unlisted)
+- Select multiple products to batch-set "Storefront stock display": Exact count (`exact`) / Status only (`status`) / Stock bucket (`range`) / Hide count (`hidden`). In any mode other than `exact`, public APIs do not return the real stock count
 
 ---
 
@@ -182,6 +189,34 @@ Configure payment methods from the "Payment Channels" page in admin. See the [Pa
 | Set Level | Manually assign membership level |
 | View Wallet | View user balance and transaction history |
 | View Coupons | View user coupon usage |
+
+### 7.3 Invite-only Registration
+
+When enabled, new users must provide a valid invite code to create an account. Existing users can still sign in as usual.
+
+**Enable**: In "System Settings → Registration", turn on "Invite-only Registration" (only shown while "Enable Registration" is on).
+
+**Manage invite codes**: "Marketing Management → Invite Codes", then click "Generate Invite Codes":
+
+| Field | Description |
+|-------|-------------|
+| Custom code | Optional. Leave empty to generate random 10-character codes (confusable characters like 0/O/1/I are excluded); if set, only that 1 code is created. A-Z, 0-9, `_` and `-`, 4-32 characters, case-insensitive |
+| Quantity | 1-1000 per batch |
+| Max uses | Number of accounts each code can register, `0` = unlimited |
+| Expires at | Leave empty for no expiry |
+| Note | E.g. the distribution channel, up to 255 characters |
+
+- The list shows "Used / Limit" and a status of Active, Disabled, Used up or Expired; codes can be edited, enabled/disabled or deleted at any time
+- "Registered Users" lists the accounts created with a code; deleting a code does not affect those users
+- A use is only counted once the account is actually created; a failed registration does not consume the code
+
+**What users see**:
+
+- **Email sign-up**: The register page gets a required "Invite code" field, and the code is checked before the email verification code is sent
+- **Google / Telegram sign-in**: Existing accounts sign in as usual; a first-time user gets an "Enter invite code" dialog and the account is created after submitting it. The verified third-party identity is kept for 10 minutes; after that the user must sign in again
+- **Telegram Bot**: A new user must send an invite code the first time they use the Bot, or open `https://t.me/<bot_username>?start=inv_<code>` to start with the code pre-filled
+
+> The invite code admin APIs belong to the built-in `operations` role.
 
 ---
 

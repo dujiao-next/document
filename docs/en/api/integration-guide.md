@@ -105,6 +105,7 @@ Mapping notes:
 - After mapping, the local product's fulfillment type is automatically marked as "upstream".
 - The product list shows real-time upstream stock, displayed as either "Auto Delivery" or "Manual Delivery" (depending on the upstream product's actual fulfillment type).
 - You can sync upstream product information and stock at any time.
+- When importing an upstream product without specifying a slug, the upstream slug is reused first; if it is taken, `<slug>-<upstream product ID>` is tried, and if that still conflicts (or the upstream slug is invalid) a slug is generated automatically.
 
 ### 4.3 Procurement Order Management
 

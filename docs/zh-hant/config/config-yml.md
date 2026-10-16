@@ -268,7 +268,7 @@ database:
 | `allowed_extensions` | []string | `.jpg`、`.jpeg`、`.png`、`.gif`、`.webp` | 允許的副檔名 | 與 MIME 對齊 |
 | `max_width` / `max_height` | int | `4096` | 點陣圖寬高上限 | `4096` |
 
-官方 `config.yml.example` 額外啟用了 SVG（`image/svg+xml` / `.svg`）；若業務不需要 SVG，建議從兩份允許清單中移除。
+SVG 可攜帶腳本，官方 `config.yml.example` 預設已將其註解掉；確需開啟時，`allowed_types` 加 `image/svg+xml` 且 `allowed_extensions` 加 `.svg`，上傳時會做額外的安全校驗（見 [安全最佳實踐](/zh-hant/guide/security#_6-檔案上傳)）。
 
 ## 5.8 `web`
 

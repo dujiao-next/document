@@ -80,6 +80,8 @@ Recommended:
 
 - Set both `success_url` and `cancel_url` to `https://shop.example.com/pay`
 
+When creating the Checkout Session, the order email (member email or guest checkout email) is passed automatically, so the Stripe payment page is prefilled.
+
 ### 3.4 Alipay
 
 Usually required:

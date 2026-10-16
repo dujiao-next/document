@@ -270,7 +270,7 @@ database:
 | `allowed_extensions` | []string | `.jpg`、`.jpeg`、`.png`、`.gif`、`.webp` | 允许的扩展名 | 与 MIME 对齐 |
 | `max_width` / `max_height` | int | `4096` | 位图宽高上限 | `4096` |
 
-官方 `config.yml.example` 额外启用了 SVG（`image/svg+xml` / `.svg`）；如果业务不需要 SVG，建议从允许列表移除。
+SVG 可携带脚本，官方 `config.yml.example` 默认已将其注释掉；确需开启时，`allowed_types` 加 `image/svg+xml` 且 `allowed_extensions` 加 `.svg`，上传时会做额外的安全校验（见 [安全最佳实践](/guide/security#_6-文件上传)）。
 
 ## 5.8 `web`
 

@@ -18,7 +18,7 @@ This page describes the official technical service offerings and terms for Dujia
 
 ## 2. Telegram Bot Service
 
-- Price: `598USD` / one-time license
+- Price: `288USDT` / one-time license
 - Notes: standalone Telegram Bot feature one-time license with continuous updates and iterative upgrades included
 - Details: [/en/services/telegram-bot](/en/services/telegram-bot)
 

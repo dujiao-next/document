@@ -79,6 +79,8 @@ API 在 `/api`。回调地址填这个域名即可，不需要额外域名。
 
 - `success_url` 与 `cancel_url` 都填：`https://shop.example.com/pay`
 
+创建 Checkout Session 时会自动带上订单邮箱（会员邮箱或游客下单邮箱），Stripe 支付页无需用户再次输入。
+
 ### 3.4 支付宝
 
 常用必填：

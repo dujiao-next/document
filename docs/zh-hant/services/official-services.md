@@ -18,7 +18,7 @@
 
 ## 2. Telegram Bot 服務
 
-- 售價：`598USD` / 一次性授權
+- 售價：`288USDT` / 一次性授權
 - 說明：獨立 Telegram Bot 功能一次性授權，支援持續更新與迭代升級
 - 詳情頁：[/zh-hant/services/telegram-bot](/zh-hant/services/telegram-bot)
 
