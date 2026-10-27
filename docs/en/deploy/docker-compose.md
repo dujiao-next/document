@@ -130,7 +130,8 @@ APP_PORT=8080
 
 # Default administrator (applies on first initialization only)
 DJ_DEFAULT_ADMIN_USERNAME=admin
-DJ_DEFAULT_ADMIN_PASSWORD=admin123
+# Leave empty to generate a random password on first start; it is shown once in the container log
+DJ_DEFAULT_ADMIN_PASSWORD=
 
 # Redis
 REDIS_PASSWORD=your-strong-redis-password
@@ -339,7 +340,7 @@ docker compose --env-file .env -f docker-compose.sqlite.yml down
 When the `admins` table is empty and the service starts for the first time, it creates:
 
 - Username: `admin`
-- Password: `admin123`
+- Password: randomly generated when not configured; run `docker compose --env-file .env -f docker-compose.sqlite.yml logs api` to see it (printed only once, on first start)
 
 > Strongly recommended: change the password immediately after your first login.
 

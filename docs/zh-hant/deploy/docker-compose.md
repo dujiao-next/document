@@ -130,7 +130,8 @@ APP_PORT=8080
 
 # 默認管理員（僅首次初始化時生效）
 DJ_DEFAULT_ADMIN_USERNAME=admin
-DJ_DEFAULT_ADMIN_PASSWORD=admin123
+# 留空則首次啟動時隨機產生，在容器日誌中顯示一次
+DJ_DEFAULT_ADMIN_PASSWORD=
 
 # Redis
 REDIS_PASSWORD=your-strong-redis-password
@@ -339,7 +340,7 @@ docker compose --env-file .env -f docker-compose.sqlite.yml down
 當資料庫中 `admins` 表為空，且服務首次啟動時，會使用以下默認管理員：
 
 - 默認帳號：`admin`
-- 默認密碼：`admin123`
+- 默認密碼：未設定時隨機產生，執行 `docker compose --env-file .env -f docker-compose.sqlite.yml logs api` 查看（只在首次啟動時輸出一次）
 
 > 強烈建議：首次登入後臺後立即修改密碼。
 

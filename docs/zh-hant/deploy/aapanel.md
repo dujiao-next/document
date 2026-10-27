@@ -104,9 +104,9 @@ Embedded SPAs: admin (/dj-mgmt-7x9k2), user (/)
 當資料庫中 `admins` 表為空時，首次啟動會嘗試建立默認管理員：
 
 - 默認帳號：`admin`
-- 默認密碼：`admin123`
+- 默認密碼：未設定時隨機產生，只在首次啟動的輸出中顯示一次（PM2 / Supervisor 的執行日誌）
 
-> 強烈建議：首次登入後臺後立即修改密碼。
+> 強烈建議：首次登入後臺後立即修改密碼。忘記密碼可在程式目錄執行 `./dujiao-next admin reset-password --username admin` 重設。
 
 如已在 PM2/Supervisor 設定 `DJ_DEFAULT_ADMIN_USERNAME` / `DJ_DEFAULT_ADMIN_PASSWORD`，則以你設定的值為準（優先級最高）。
 

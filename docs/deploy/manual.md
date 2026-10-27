@@ -147,7 +147,7 @@ Embedded SPAs: admin (/dj-mgmt-7x9k2), user (/)
 当数据库中 `admins` 表为空时，系统会在首次启动时尝试创建默认管理员：
 
 - 默认账号：`admin`
-- 默认密码：`admin123`
+- 默认密码：未配置时随机生成，只在首次启动的终端输出中显示一次（不会写入日志文件）
 
 > 强烈建议：首次登录后台后，立刻在「后台 -> 修改密码」中更换为强密码。
 
@@ -156,7 +156,7 @@ Embedded SPAs: admin (/dj-mgmt-7x9k2), user (/)
 - 你可以在启动前设置环境变量覆盖默认值：
   - `DJ_DEFAULT_ADMIN_USERNAME`
   - `DJ_DEFAULT_ADMIN_PASSWORD`
-- 若 `server.mode=release` 且未设置 `DJ_DEFAULT_ADMIN_PASSWORD`，系统会跳过默认管理员初始化（不会自动创建 `admin/admin123`）。
+- 不再有固定默认密码 `admin123`；忘记随机密码可执行 `./dujiao-next admin reset-password --username admin` 重置。
 
 ## 7. Nginx 反向代理配置
 

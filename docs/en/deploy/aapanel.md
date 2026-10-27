@@ -104,9 +104,9 @@ Embedded SPAs: admin (/dj-mgmt-7x9k2), user (/)
 When the `admins` table is empty, the first startup attempts to create a default administrator:
 
 - Username: `admin`
-- Password: `admin123`
+- Password: randomly generated when not configured, and shown only once in the first startup output (the PM2 / Supervisor process log)
 
-> Strongly recommended: change the password immediately after your first login.
+> Strongly recommended: change the password immediately after your first login. If you lose it, run `./dujiao-next admin reset-password --username admin` in the program directory.
 
 If you set `DJ_DEFAULT_ADMIN_USERNAME` / `DJ_DEFAULT_ADMIN_PASSWORD` in PM2/Supervisor, those values take precedence.
 

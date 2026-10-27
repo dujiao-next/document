@@ -148,7 +148,7 @@ Embedded SPAs: admin (/dj-mgmt-7x9k2), user (/)
 When the `admins` table is empty, the system attempts to create a default administrator on first start:
 
 - Username: `admin`
-- Password: `admin123`
+- Password: randomly generated when not configured, and shown only once in the first startup terminal output (never written to the log file)
 
 > Strongly recommended: change it to a strong password right after your first login, under "Admin -> Change Password".
 
@@ -157,7 +157,7 @@ Notes:
 - You can override the defaults with environment variables before starting:
   - `DJ_DEFAULT_ADMIN_USERNAME`
   - `DJ_DEFAULT_ADMIN_PASSWORD`
-- If `server.mode=release` and `DJ_DEFAULT_ADMIN_PASSWORD` is unset, default administrator initialization is skipped (no `admin/admin123` is created).
+- There is no fixed default password `admin123` anymore; if you lose the random password, run `./dujiao-next admin reset-password --username admin`.
 
 ## 7. Nginx Reverse Proxy
 
