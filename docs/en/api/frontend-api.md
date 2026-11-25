@@ -2670,6 +2670,7 @@ Key `data` fields:
 | --- | --- | --- |
 | opened | boolean | Whether affiliate is activated |
 | affiliate_code | string | Affiliate ID |
+| status | string | Affiliate account status: `active` / `disabled` (a disabled account earns no further commission); empty string when not activated |
 | promotion_path | string | Promotion path (for example `/?aff=AB12CD34`) |
 | click_count | number | Click count |
 | valid_order_count | number | Valid order count |
@@ -2699,6 +2700,23 @@ Key `data` fields:
 | amount | string | Yes | Withdraw amount (string amount with 2 decimal places) |
 | channel | string | Yes | Withdraw channel |
 | account | string | Yes | Withdraw account |
+
+##### F) Get Product Commission Rates
+
+- **Endpoint**: `GET /affiliate/products/:id/rates`
+- **Description**: Returns the commission rates that actually apply to the current affiliate for this product and each of its SKUs. Priority is SKU → product → site-wide; when the product is set to 0, none of its SKUs earn commission.
+- **Restrictions**: Only affiliates that are activated and in `active` status may call it, otherwise 400; returns 400 when the affiliate feature is turned off; returns 404 when the product does not exist or is inactive.
+
+`data` fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| rate_percent | string | Effective product-level rate (percentage with 2 decimal places; `0.00` means no commission) |
+| skus | object[] | Effective rate of each active SKU |
+| skus[].sku_id | number | SKU ID |
+| skus[].rate_percent | string | Effective rate of this SKU |
+
+A single-product promotion link has the form `/products/<slug>?aff=<affiliate ID>`.
 
 #### 9.4.4 Admin Affiliate Settings APIs
 

@@ -2670,6 +2670,7 @@ redirect 绑定与登录共用 `POST /auth/google/redirect/callback`，但意图
 | --- | --- | --- |
 | opened | boolean | 是否已开通 |
 | affiliate_code | string | 联盟ID |
+| status | string | 推广账号状态：`active` / `disabled`（停用后推广不再产生佣金）；未开通时为空字符串 |
 | promotion_path | string | 推广路径（如 `/?aff=AB12CD34`） |
 | click_count | number | 点击数 |
 | valid_order_count | number | 有效订单数 |
@@ -2699,6 +2700,23 @@ redirect 绑定与登录共用 `POST /auth/google/redirect/callback`，但意图
 | amount | string | 是 | 提现金额（字符串金额，保留 2 位小数） |
 | channel | string | 是 | 提现渠道 |
 | account | string | 是 | 提现账号 |
+
+##### F) 查询商品返利比例
+
+- **接口**：`GET /affiliate/products/:id/rates`
+- **说明**：返回当前推广员对该商品及其各规格实际生效的返利比例，优先级为 规格 → 商品 → 全站；商品设为 0 时其下所有规格均不参与返利。
+- **限制**：仅已开通且状态为 `active` 的推广员可调用，否则返回 400；返利功能未开启返回 400；商品不存在或已下架返回 404。
+
+返回 `data` 字段：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| rate_percent | string | 商品级生效比例（百分比，保留 2 位小数；`0.00` 表示不参与返利） |
+| skus | object[] | 各启用规格的生效比例 |
+| skus[].sku_id | number | 规格 ID |
+| skus[].rate_percent | string | 该规格的生效比例 |
+
+单品推广链接格式为 `/products/<slug>?aff=<联盟ID>`。
 
 #### 9.4.4 管理后台返利设置（Admin）
 

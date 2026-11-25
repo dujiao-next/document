@@ -2670,6 +2670,7 @@ redirect 綁定與登入共用 `POST /auth/google/redirect/callback`，但意圖
 | --- | --- | --- |
 | opened | boolean | 是否已開通 |
 | affiliate_code | string | 聯盟 ID |
+| status | string | 推廣帳號狀態：`active` / `disabled`（停用後推廣不再產生佣金）；未開通時為空字符串 |
 | promotion_path | string | 推廣路徑（如 `/?aff=AB12CD34`） |
 | click_count | number | 點擊數 |
 | valid_order_count | number | 有效訂單數 |
@@ -2699,6 +2700,23 @@ redirect 綁定與登入共用 `POST /auth/google/redirect/callback`，但意圖
 | amount | string | 是 | 提現金額（字符串金額，保留 2 位小數） |
 | channel | string | 是 | 提現渠道 |
 | account | string | 是 | 提現賬號 |
+
+##### F) 查詢商品返利比例
+
+- **介面**：`GET /affiliate/products/:id/rates`
+- **說明**：返回當前推廣員對該商品及其各規格實際生效的返利比例，優先級為 規格 → 商品 → 全站；商品設為 0 時其下所有規格均不參與返利。
+- **限制**：僅已開通且狀態為 `active` 的推廣員可調用，否則返回 400；返利功能未開啟返回 400；商品不存在或已下架返回 404。
+
+返回 `data` 字段：
+
+| 字段 | 類型 | 說明 |
+| --- | --- | --- |
+| rate_percent | string | 商品級生效比例（百分比，保留 2 位小數；`0.00` 表示不參與返利） |
+| skus | object[] | 各啟用規格的生效比例 |
+| skus[].sku_id | number | 規格 ID |
+| skus[].rate_percent | string | 該規格的生效比例 |
+
+單品推廣鏈接格式為 `/products/<slug>?aff=<聯盟 ID>`。
 
 #### 9.4.4 管理後臺返利設置（Admin）
 
